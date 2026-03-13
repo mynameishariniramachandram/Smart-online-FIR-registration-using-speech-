@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+body{
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+
+.dashboard-container{
+    margin-top:60px;
+}
+
+.title{
+    color:white;
+    font-weight:700;
+}
+
+.subtitle{
+    color:#e0e0e0;
+}
+
+.fir-card{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.3);
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+textarea{
+    border-radius:10px;
+    padding:15px;
+    font-size:16px;
+}
+
+.mic-btn{
+    background: linear-gradient(45deg,#ff416c,#ff4b2b);
+    border:none;
+    padding:12px 30px;
+    font-size:18px;
+    border-radius:30px;
+    transition:0.3s;
+}
+
+.mic-btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 4px 15px rgba(0,0,0,0.4);
+}
+
+.submit-btn{
+    background: linear-gradient(45deg,#11998e,#38ef7d);
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    padding:12px;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    transform:scale(1.03);
+    box-shadow:0 4px 15px rgba(0,0,0,0.4);
+}
+
+</style>
+
+
+<div class="container dashboard-container text-center">
+
+<h1 class="display-5 title">🎤 Speak Your Complaint</h1>
+
+<p class="lead subtitle">
+Welcome, <b>{{ request.session.user_data.name }}</b>  
+({{ request.session.user_data.city }})
+</p>
+
+
+<div class="card fir-card mx-auto mt-4" style="max-width:700px;">
+
+<div class="card-body p-5">
+
+<form method="POST" action="{% url 'submit_fir' %}">
+{% csrf_token %}
+
+<button type="button" onclick="startListening()" class="btn mic-btn text-white mb-4">
+🎙 Start Speaking
+</button>
+
+<textarea 
+id="complaint_text"
+name="complaint_text"
+class="form-control"
+rows="5"
+placeholder="Speak or type your complaint here..."
+required>
+</textarea>
+
+<button type="submit" class="btn submit-btn text-white mt-4 w-100">
+🚨 Submit FIR
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function startListening(){
+
+const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+recognition.lang = 'en-IN';
+
+recognition.onresult = function(event){
+
+document.getElementById('complaint_text').value = event.results[0][0].transcript;
+
+};
+
+recognition.start();
+
+}
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.dashboard-title{
+    text-align:center;
+    font-weight:700;
+    margin-bottom:30px;
+}
+
+.station-card{
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.station-card:hover{
+    transform:translateY(-5px);
+}
+
+.officer-card img{
+    border-top-left-radius:12px;
+    border-top-right-radius:12px;
+}
+
+.officer-card{
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.case-table{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.status-badge{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.status-pending{
+    background:#ffc107;
+    color:black;
+}
+
+.status-assigned{
+    background:#28a745;
+    color:white;
+}
+
+.status-investigating{
+    background:#17a2b8;
+    color:white;
+}
+</style>
+
+
+<h1 class="dashboard-title">
+🚔 Hyderabad Police Dashboard
+</h1>
+
+
+<!-- Police Stations -->
+<h3 class="mb-3">🏢 Hyderabad Police Stations</h3>
+
+<div class="row mb-5">
+
+<div class="col-md-4">
+<div class="card station-card p-3">
+<h5>Hyderabad City Police</h5>
+<p>Basheerbagh</p>
+<small>Ph: 040-27852333</small>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card station-card p-3">
+<h5>Cyberabad Police</h5>
+<p>Gachibowli</p>
+<small>Ph: 040-23050123</small>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card station-card p-3">
+<h5>Secunderabad Police</h5>
+<p>Paradise</p>
+<small>Ph: 040-27712345</small>
+</div>
+</div>
+
+</div>
+
+
+
+<!-- Officers -->
+<h3 class="mb-3">👮 Available Officers</h3>
+
+<div class="row mb-5">
+
+<div class="col-md-3">
+<div class="card officer-card text-center">
+<img src="https://picsum.photos/300/200?1">
+<div class="card-body">
+<h5>ACP Rao</h5>
+<span class="badge bg-primary">Hyderabad City</span>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card officer-card text-center">
+<img src="https://picsum.photos/300/200?2">
+<div class="card-body">
+<h5>Inspector Priya</h5>
+<span class="badge bg-success">Cyberabad</span>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card officer-card text-center">
+<img src="https://picsum.photos/300/200?3">
+<div class="card-body">
+<h5>SI Kumar</h5>
+<span class="badge bg-warning text-dark">Secunderabad</span>
+</div>
+</div>
+</div>
+
+</div>
+
+
+
+<!-- Cases Table -->
+<h3 class="mb-3">📂 FIR Cases</h3>
+
+<div class="case-table">
+
+<table class="table table-hover">
+<thead class="table-dark">
+<tr>
+<th>Aadhar</th>
+<th>Name</th>
+<th>Case Type</th>
+<th>City</th>
+<th>Status</th>
+<th>Assign Officer</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for case in cases %}
+
+<tr>
+
+<td>{{ case.aadhar_number }}</td>
+
+<td>{{ case.complainant_name }}</td>
+
+<td>
+<span class="badge bg-danger">
+{{ case.get_case_type_display }}
+</span>
+</td>
+
+<td>{{ case.city }}</td>
+
+<td>
+
+{% if case.status == "Pending" %}
+<span class="status-badge status-pending">Pending</span>
+
+{% elif case.status == "Assigned" %}
+<span class="status-badge status-assigned">Assigned</span>
+
+{% else %}
+<span class="status-badge status-investigating">{{ case.status }}</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<form method="POST" action="{% url 'assign_case' case.id %}">
+{% csrf_token %}
+
+<input type="text"
+name="police_name"
+class="form-control form-control-sm d-inline w-50"
+value="ACP Rao"
+required>
+
+<button type="submit" class="btn btn-success btn-sm">
+Assign
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+</table>
+
+</div>
+
+{% endblock %}

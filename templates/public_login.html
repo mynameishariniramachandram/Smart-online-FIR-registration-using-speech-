@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart FIR - Telangana Police</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI, sans-serif;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+}
+
+/* Login Card */
+
+.login-container{
+background:rgba(0,0,0,0.65);
+padding:40px;
+border-radius:15px;
+width:400px;
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+text-align:center;
+}
+
+/* Police Badge */
+
+.police-badge{
+font-size:60px;
+margin-bottom:10px;
+}
+
+/* Title */
+
+h1{
+margin:5px;
+font-size:30px;
+letter-spacing:1px;
+}
+
+.subtitle{
+color:#ddd;
+margin-bottom:25px;
+}
+
+/* Input */
+
+input{
+width:100%;
+padding:14px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+font-size:16px;
+outline:none;
+}
+
+/* Button */
+
+button{
+width:100%;
+padding:14px;
+margin-top:20px;
+border:none;
+border-radius:30px;
+font-size:18px;
+font-weight:bold;
+background:linear-gradient(45deg,#ff416c,#ff4b2b);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+/* Error Message */
+
+.error{
+color:#ff6b6b;
+margin-top:10px;
+}
+
+/* Demo Text */
+
+.demo{
+margin-top:15px;
+color:#bbb;
+font-size:13px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+<div class="police-badge">🚔</div>
+
+<h1>Smart FIR</h1>
+
+<p class="subtitle">Telangana Police Digital Complaint Portal</p>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+{% csrf_token %}
+
+<input 
+type="text" 
+name="aadhar" 
+placeholder="Enter 12-digit Aadhar Number"
+maxlength="12"
+required>
+
+<button type="submit">Login with Aadhar</button>
+
+</form>
+
+<p class="demo">Demo Aadhar: <b>123456789012</b></p>
+
+</div>
+
+</body>
+</html>

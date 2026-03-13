@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart FIR - Admin Monitor</title>
+    <style>body { font-family: Arial; padding: 20px; }</style>
+</head>
+<body>
+    <h1>🛡️ Admin Dashboard - Monitor All Cases</h1>
+    <table border="1" cellpadding="10" style="width:100%;">
+        <tr><th>ID</th><th>Aadhar</th><th>Name</th><th>Case Type</th><th>City</th><th>Status</th><th>Assigned To</th></tr>
+        {% for case in cases %}
+        <tr>
+            <td>{{ case.id }}</td>
+            <td>{{ case.aadhar_number }}</td>
+            <td>{{ case.complainant_name }}</td>
+            <td>{{ case.get_case_type_display }}</td>
+            <td>{{ case.city }}</td>
+            <td>{{ case.status }}</td>
+            <td>{{ case.assigned_police|default:"Not Assigned" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
